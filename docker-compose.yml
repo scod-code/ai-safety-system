@@ -1,10 +1,1 @@
-services:
-  comp40771:
-    image: pedrombmachado/comp40771
-    container_name: comp40771_container
-    ports:
-      - "8081:8080"
-    volumes:
-      - .:/home/user/Coursework
-    restart: unless-stopped
 
