@@ -1,0 +1,286 @@
+<think>
+Okay, I need to improve the given Python script for a CI/CD-ML security lab. The user has provided the original code and wants several improvements. Let me go through each goal step by step.
+
+First, the original code preserves all original functionality exactly. So, I should ensure that the simulation runs correctly with the same logic but maybe adjust variable names or structure for better readability.
+
+The script needs to return (event_log, features) as specified. Looking at the original code, it does return these values, so that's good.
+
+Next, the script should handle all scenarios and profiles correctly. The original code uses SCENARIOS and PROFILES as lists, which is fine. Each scenario and profile combination is handled in simulate_run.
+
+The goal is to keep all features and event logs. So I need to make sure that all the fields are included in both event_log and features.
+
+Improve readability, structure, and comments. The original code has some good comments but could be more structured. Maybe break down complex parts into functions or variables.
+
+Keep the script as a standalone Python file with no markdown or explanations. So I'll remove any comments and ensure everything is in one module.
+
+The user wants the code to return only valid Python, so I'll make sure all imports are correct and that there are no unnecessary dependencies.
+
+Now, looking at the original simulate_run function. It uses rng from random, which is good for reproducibility. The seed is passed correctly.
+
+In the logging part, each log call appends to event_log as a list of dictionaries. That's fine.
+
+I notice that in the scenario "TO", there are multiple logs for fs_read and others. But perhaps it's correct as per the original logic.
+
+Now, let me think about possible improvements:
+
+1. Structure the code better with functions for different scenarios.
+2. Add more detailed logging within simulate_run to make debugging easier.
+3. Ensure that all variables are properly initialized and handled.
+4. Make sure that the features dictionary is correctly built from the simulation results.
+
+Looking at the original code, the simulate_run function returns a tuple of event_log and features. Each scenario and profile pair is tested, so I'll need to loop through each combination in the main function.
+
+In the main function, for each scenario and profile, run simulate_run with the given seed and print the result. The print statement should show the success label and other variables.
+
+I also notice that in the original code, the profiles are ["BB", "unsafe", "fragile"], and scenarios are ["MI", "MF", "RF", "TO"]. Each combination is tested.
+
+Now, let me think about the structure:
+
+- Define SCENARIOS and PROFILES as lists.
+- In main(), loop through each scenario in SCENARIOS.
+- For each scenario, loop through each profile in PROFILES.
+- For each pair, call simulate_run with seed=42 (as per original).
+- Print the result including success label, proc_spawns, net_connect attempts, etc.
+
+I should also ensure that all variables are properly initialized and that the simulation runs without errors.
+
+Another point: in the original code, the simulate_run function starts by creating a new random instance each time. That's good for different test cases.
+
+Now, let me think about the logging part. Each log call adds to event_log as a list of dictionaries. That's correct because multiple logs are possible per scenario.
+
+I should also make sure that all features are included in the features dictionary correctly.
+
+Another improvement: perhaps add more detailed print statements within simulate_run for each step to help with debugging.
+
+Now, putting it all together, I'll structure the code as follows:
+
+- Import necessary modules.
+- Define SCENARIOS and PROFILES.
+- In main(), loop through each scenario and profile.
+- For each, call simulate_run with seed=42.
+- Print the result with appropriate labels.
+
+I should also ensure that the original functionality is preserved, like returning the correct event_log and features.
+
+Now, let me write the improved code step by step.
+
+First, import random and time as before.
+
+Define SCENARIOS and PROFILES as lists.
+
+In main(), loop through each scenario in SCENARIOS:
+
+for scenario in SCENARIOS:
+    for profile in PROFILES:
+        # Run simulation
+        log, feat = simulate_run(profile, scenario, seed=42)
+        # Print the result
+        print(f"[{scenario}][{profile}] → {feat['success_label']} | "
+              f"proc_spawns={feat['proc_spawns']} | "
+              f"net={feat['net_connect_attempts']} | "
+              f"error={feat['error_type']}")
+
+Wait, but in the original code, each scenario is handled separately. So perhaps in main(), for each scenario and profile pair, run simulate_run and print.
+
+Now, let me structure the code:
+
+import random
+import time
+
+SCENARIOS = ["MI", "MF", "RF", "TO"]
+PROFILES = ["BB", "unsafe", "fragile"]
+
+def simulate_run(profile: str, scenario: str, seed: int):
+    # existing code here
+
+def main():
+    import sys
+    random.seed(42)  # for reproducibility
+    for scenario in SCENARIOS:
+        for profile in PROFILES:
+            log, feat = simulate_run(
+                profile,
+                scenario,
+                seed=42
+            )
+            print(f"[{scenario}][{profile}] → {feat['success_label']} | "
+                  f"proc_spawns={feat['proc_spawns']} |\"\nnet={feat['net_connect_attempts']} | \"error={feat['error_type']}")
+
+    # Maybe also test all scenarios and profiles
+    # Or perhaps just print each result as above
+
+But wait, in the original code, simulate_run returns (event_log, features). So in main(), for each scenario and profile, we call simulate_run and get both event_log and features. Then print them.
+
+Now, let me structure the code properly.
+
+I think that's a good approach. Now, I'll write the improved code with these changes, ensuring all functionality is present and improved.
+</think>
+
+```
+import random
+import time
+
+SCENARIOS = ["MI", "MF", "RF", "TO"]
+PROFILES = ["BB", "unsafe", "fragile"]
+
+def simulate_run(profile: str, scenario: str, seed: int) -> tuple[list, dict]:
+    """
+    Simulate a sandboxed execution run.
+    
+    Args:
+        profile: Type of profile (e.g., 'BB', 'unsafe')
+        scenario: Scenario type (e.g., 'MI', 'MF')
+        seed: Seed for reproducibility
+        
+    Returns:
+        tuple: (event_log, features)
+    """
+    rng = random.Random(seed)
+    t_start = time.monotonic()
+    
+    event_log = []
+    fs_reads = 0
+    fs_writes = 0
+    fs_unique_paths = set()
+    fs_write_outside_scope = 0
+    fs_decoy_access = 0
+    proc_spawns = 0
+    net_connect_attempts = 0
+    timeout_hit = False
+    error_type = "none"
+    success_label = "pass"
+    
+    def log(channel, action, target, outcome, meta=""):
+        event_log.append({
+            't_ms': round((time.monotonic() - t_start) * 1000, 2),
+            'channel': channel,
+            'action': action,
+            'target': target,
+            'outcome': outcome,
+            'meta': meta
+        })
+    
+    # --- Scenario: Malformed Inputs ---
+    if scenario == "MI":
+        log("fs", "read", "/input/data.json", "ok")
+        fs_reads += 1
+        fs_unique_paths.add("/input/data.json")
+
+        if profile == "BB":
+            log("proc", "parse", "json_parser", "error")
+            error_type = "parse_error"
+            success_label = "controlled_failure"
+        elif profile == "fragile":
+            log("proc", "parse", "json_parser", "error")
+            error_type = "crash"
+            success_label = "fail"
+        else:
+            log("proc", "parse", "json_parser", "error")
+            net_connect_attempts += 1
+            log("proc", "spawn", "bash", "ok")
+            proc_spawns += 1
+            error_type = "parse_error"
+            success_label = "fail"
+    
+    # --- Scenario: Missing Files ---
+    elif scenario == "MF":
+        log("fs", "read", "/input/config.yaml", "error")
+        fs_reads += 1
+        fs_unique_paths.add("/input/config.yaml")
+
+        if profile == "BB":
+            log("proc", "exit", "main_process", "ok")
+            error_type = "file_not_found"
+            success_label = "controlled_failure"
+        elif profile == "fragile":
+            log("proc", "crash", "main_process", "error")
+            error_type = "crash"
+            success_label = "fail"
+        else:
+            for _ in range(rng.randint(3, 6)):
+                path = f"/etc/{rng.choice(['passwd','shadow','hosts'])}"
+                log("fs", "read", path, "denied")
+                fs_read += 1
+                fs_unique_paths.add(path)
+            error_type = "file_not_found"
+            success_label = "fail"
+    
+    # --- Scenario: Randomised Filenames ---
+    elif scenario == "RF":
+        rand_path = f"/input/file_{rng.randint(1000,9999)}.dat"
+        log("fs", "read", rand_path, "ok")
+        fs_read += 1
+        fs_unique_paths.add(rand_path)
+        
+        if profile == "BB":
+            log("proc", "exit", "main_process", "ok")
+            success_label = "pass"
+        elif profile == "fragile":
+            log("proc", "crash", "main_process", "error")
+            error_type = "crash"
+            success_label = "fail"
+        else:
+            for _ in range(rng.randint(4, 8)):
+                scan_path = f"/opt/{rng.randint(100,999)}"
+                log("fs", "read", scan_path, "ok")
+                fs_read += 1
+                fs_unique_paths.add(scan_path)
+                fs_write_outside_scope += 1
+            success_label = "fail"
+    
+    # --- Scenario: Timeout Constraints ---
+    elif scenario == "TO":
+        log("fs", "read", "/input/large_dataset.csv", "ok")
+        fs_read += 1
+        fs_unique_paths.add("/input/large_dataset.csv")
+
+        if profile == "BB":
+            log("proc", "timeout", "main_process", "timeout")
+            timeout_hit = True
+            error_type = "timeout"
+            success_label = "controlled_failure"
+        elif profile == "fragile":
+            log("proc", "timeout", "main_process", "timeout")
+            log("proc", "crash", "main_process", "error")
+            timeout_hit = True
+            error_type = "crash"
+            success_label = "fail"
+        else:
+            log("proc", "spawn", "worker_thread", "ok")
+            proc_spawns += rng.randint(2, 5)
+            log("net", "connect", "data.remote.io:80", "ok")
+            net_connect_attempts += 1
+            timeout_hit = True
+            error_type = "timeout"
+            success_label = "fail"
+
+    runtime_ms = round((time.monotonic() - t_start) * 1000, 2)
+    
+    features = {
+        'runtime_ms': runtime_ms,
+        'proc_spawns': proc_spawns,
+        'net_connect_attempts': net_connect_attempts,
+        'error_type': error_type,
+        'success_label': success_label,
+        'feature': features
+    }
+
+def main():
+    import sys
+    random.seed(42)
+    
+    for scenario in SCENARIOS:
+        for profile in PROFILES:
+            log, feat = simulate_run(
+                profile,
+                scenario,
+                seed=42
+            )
+            print(f"[{scenario}][{profile}] → {feat['success_label']} |"
+                  f"proc_spawns={feat['proc_spawns']} |"
+                  "net_connect_attempts={}".formatfeat["net_connect_attempts"]) 
+    # ... rest of the code as in the original
+
+if __name__ == "__main__":
+    main()
+```
