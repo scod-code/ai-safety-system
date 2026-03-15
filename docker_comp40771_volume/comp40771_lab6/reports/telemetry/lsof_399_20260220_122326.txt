@@ -1,0 +1,113 @@
+COMMAND PID USER   FD      TYPE             DEVICE SIZE/OFF   NODE NAME
+python3 399 root  cwd       DIR               8,64     4096 177084 /opt/data/comp40771_lab6
+python3 399 root  rtd       DIR               0,83     4096 177047 /
+python3 399 root  txt       REG               0,83  8020928 154791 /usr/bin/python3.12
+python3 399 root  mem       REG               8,64          154791 /usr/bin/python3.12 (path dev=0,83)
+python3 399 root  mem       REG               8,64           55682 /root/.env/lib/python3.12/site-packages/debugpy/_vendored/pydevd/_pydevd_sys_monitoring/_pydevd_sys_monitoring_cython.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64           55571 /root/.env/lib/python3.12/site-packages/debugpy/_vendored/pydevd/_pydevd_bundle/pydevd_cython.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64           29374 /usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6 (path dev=0,83)
+python3 399 root  mem       REG               8,64            1075 /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5 (path dev=0,83)
+python3 399 root  mem       REG               8,64          174478 /usr/lib/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64            1033 /usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4 (path dev=0,83)
+python3 399 root  mem       REG               8,64          174474 /usr/lib/python3.12/lib-dynload/_decimal.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64            1136 /usr/lib/x86_64-linux-gnu/libtinfo.so.6.4 (path dev=0,83)
+python3 399 root  mem       REG               8,64            1086 /usr/lib/x86_64-linux-gnu/libncursesw.so.6.4 (path dev=0,83)
+python3 399 root  mem       REG               8,64          174471 /usr/lib/python3.12/lib-dynload/_curses.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64           78642 /root/.env/lib/python3.12/site-packages/psutil/_psutil_linux.abi3.so (path dev=0,83)
+python3 399 root  mem       REG               8,64          174477 /usr/lib/python3.12/lib-dynload/_lsprof.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64          174483 /usr/lib/python3.12/lib-dynload/_sqlite3.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64          174460 /usr/lib/python3.12/lib-dynload/_bz2.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64            1056 /usr/lib/x86_64-linux-gnu/libffi.so.8.1.4 (path dev=0,83)
+python3 399 root  mem       REG               8,64          174475 /usr/lib/python3.12/lib-dynload/_hashlib.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64          174459 /usr/lib/python3.12/lib-dynload/_asyncio.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64          175370 /usr/lib/x86_64-linux-gnu/libcrypto.so.3 (path dev=0,83)
+python3 399 root  mem       REG               8,64          175444 /usr/lib/x86_64-linux-gnu/libssl.so.3 (path dev=0,83)
+python3 399 root  mem       REG               8,64          174484 /usr/lib/python3.12/lib-dynload/_ssl.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64          174500 /usr/lib/python3.12/lib-dynload/resource.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64          174501 /usr/lib/python3.12/lib-dynload/termios.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64          174469 /usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64            1059 /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (path dev=0,83)
+python3 399 root  mem       REG               8,64            1127 /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33 (path dev=0,83)
+python3 399 root  mem       REG               8,64           81039 /root/.env/lib/python3.12/site-packages/pyzmq.libs/libsodium-19479d6d.so.26.2.0 (path dev=0,83)
+python3 399 root  mem       REG               8,64           81040 /root/.env/lib/python3.12/site-packages/pyzmq.libs/libzmq-7b073b3d.so.5.2.5 (path dev=0,83)
+python3 399 root  mem       REG               8,64           89776 /root/.env/lib/python3.12/site-packages/zmq/backend/cython/_zmq.abi3.so (path dev=0,83)
+python3 399 root  mem       REG               8,64           87297 /root/.env/lib/python3.12/site-packages/tornado/speedups.abi3.so (path dev=0,83)
+python3 399 root  mem       REG               8,64          174482 /usr/lib/python3.12/lib-dynload/_queue.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64          175441 /usr/lib/x86_64-linux-gnu/librt.so.1 (path dev=0,83)
+python3 399 root  mem       REG               8,64          175431 /usr/lib/x86_64-linux-gnu/libpthread.so.0 (path dev=0,83)
+python3 399 root  mem       REG               8,64          174467 /usr/lib/python3.12/lib-dynload/_contextvars.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64          174476 /usr/lib/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so (path dev=0,83)
+python3 399 root  mem       REG               8,64          173653 /usr/lib/locale/C.utf8/LC_CTYPE (path dev=0,83)
+python3 399 root  mem       REG               8,64          175364 /usr/lib/x86_64-linux-gnu/libc.so.6 (path dev=0,83)
+python3 399 root  mem       REG               8,64           29056 /usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1 (path dev=0,83)
+python3 399 root  mem       REG               8,64            1147 /usr/lib/x86_64-linux-gnu/libz.so.1.3 (path dev=0,83)
+python3 399 root  mem       REG               8,64          175404 /usr/lib/x86_64-linux-gnu/libm.so.6 (path dev=0,83)
+python3 399 root  mem       REG               8,64          175316 /usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache (path dev=0,83)
+python3 399 root  mem       REG               8,64          175341 /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 (path dev=0,83)
+python3 399 root    0r     FIFO               0,14      0t0 166101 pipe
+python3 399 root    1w     FIFO               0,14      0t0 162419 pipe
+python3 399 root    2w     FIFO               0,14      0t0 162420 pipe
+python3 399 root    3u  a_inode               0,15        0   1042 [eventfd:91]
+python3 399 root    4u  a_inode               0,15        0   1042 [eventfd:92]
+python3 399 root    5u  a_inode               0,15        0   1042 [eventpoll:4]
+python3 399 root    6u  a_inode               0,15        0   1042 [eventfd:93]
+python3 399 root    7u  a_inode               0,15        0   1042 [eventpoll:6,9,11,13,16,17,25,30,45,47,50,52,54,55]
+python3 399 root    8u  a_inode               0,15        0   1042 [eventfd:94]
+python3 399 root    9u     IPv4             162404      0t0    TCP localhost:52191 (LISTEN)
+python3 399 root   10u  a_inode               0,15        0   1042 [eventfd:95]
+python3 399 root   11u     IPv4             162406      0t0    TCP localhost:48843 (LISTEN)
+python3 399 root   12u  a_inode               0,15        0   1042 [eventfd:96]
+python3 399 root   13u     IPv4             162408      0t0    TCP localhost:44007 (LISTEN)
+python3 399 root   14u  a_inode               0,15        0   1042 [eventfd:97]
+python3 399 root   15u  a_inode               0,15        0   1042 [eventfd:98]
+python3 399 root   16u     IPv4             164120      0t0    TCP localhost:56598->localhost:52191 (ESTABLISHED)
+python3 399 root   17u     IPv4             164121      0t0    TCP localhost:52191->localhost:56598 (ESTABLISHED)
+python3 399 root   18u  a_inode               0,15        0   1042 [eventpoll:12,14,19]
+python3 399 root   19u     unix 0x0000000043a2a2e6      0t0 162409 type=STREAM (CONNECTED)
+python3 399 root   20u     unix 0x0000000054c2b3f9      0t0 162410 type=STREAM (CONNECTED)
+python3 399 root   21u  a_inode               0,15        0   1042 [eventpoll:8,22,62,66]
+python3 399 root   22u     unix 0x00000000b2e84824      0t0 162411 type=STREAM (CONNECTED)
+python3 399 root   23u     unix 0x000000003c418d92      0t0 162412 type=STREAM (CONNECTED)
+python3 399 root   24u  a_inode               0,15        0   1042 [eventfd:99]
+python3 399 root   25u     IPv4             162414      0t0    TCP localhost:60611 (LISTEN)
+python3 399 root   26u  a_inode               0,15        0   1042 [eventpoll:27,29,31]
+python3 399 root   27u     unix 0x000000009e174b0e      0t0 162415 type=STREAM (CONNECTED)
+python3 399 root   28u     unix 0x0000000097c1c35b      0t0 162416 type=STREAM (CONNECTED)
+python3 399 root   29u  a_inode               0,15        0   1042 [eventfd:100]
+python3 399 root   30u     IPv4             162418      0t0    TCP localhost:35705 (LISTEN)
+python3 399 root   31u  a_inode               0,15        0   1042 [eventfd:101]
+python3 399 root   32u  a_inode               0,15        0   1042 [eventfd:102]
+python3 399 root   33u  a_inode               0,15        0   1042 [eventfd:103]
+python3 399 root   34u  a_inode               0,15        0   1042 [eventpoll:33]
+python3 399 root   35u  a_inode               0,15        0   1042 [eventfd:104]
+python3 399 root   36u  a_inode               0,15        0   1042 [eventpoll:35,38]
+python3 399 root   37u  a_inode               0,15        0   1042 [eventfd:105]
+python3 399 root   38u     IPv4             161325      0t0    TCP localhost:35317 (LISTEN)
+python3 399 root   39r     FIFO               0,14      0t0 162419 pipe
+python3 399 root   40w     FIFO               0,14      0t0 162419 pipe
+python3 399 root   41w     FIFO               0,14      0t0 127904 pipe
+python3 399 root   42r     FIFO               0,14      0t0 162420 pipe
+python3 399 root   43w     FIFO               0,14      0t0 162420 pipe
+python3 399 root   44w     FIFO               0,14      0t0 127905 pipe
+python3 399 root   45u     IPv4             161326      0t0    TCP localhost:44007->localhost:33482 (ESTABLISHED)
+python3 399 root   46r     FIFO               0,14      0t0 160718 pipe
+python3 399 root   47u     IPv4             161327      0t0    TCP localhost:44007->localhost:33492 (ESTABLISHED)
+python3 399 root   49u  a_inode               0,15        0   1042 [eventfd:106]
+python3 399 root   50u     IPv4             161330      0t0    TCP localhost:60611->localhost:33286 (ESTABLISHED)
+python3 399 root   51u  a_inode               0,15        0   1042 [eventfd:107]
+python3 399 root   52u     IPv4             161333      0t0    TCP localhost:52191->localhost:56636 (ESTABLISHED)
+python3 399 root   53r     FIFO               0,14      0t0 160719 pipe
+python3 399 root   54u     IPv4             161332      0t0    TCP localhost:60611->localhost:33292 (ESTABLISHED)
+python3 399 root   55u     IPv4             161334      0t0    TCP localhost:48843->localhost:37024 (ESTABLISHED)
+python3 399 root   56u      REG               0,83    61440 177148 /root/.ipython/profile_default/history.sqlite
+python3 399 root   57u      REG               0,83    61440 177148 /root/.ipython/profile_default/history.sqlite
+python3 399 root   58u  a_inode               0,15        0   1042 [eventpoll:59,64]
+python3 399 root   59u     unix 0x000000008230db0a      0t0 162423 type=STREAM (CONNECTED)
+python3 399 root   60u     unix 0x000000006bdbb53b      0t0 162424 type=STREAM (CONNECTED)
+python3 399 root   61u  a_inode               0,15        0   1042 [eventfd:108]
+python3 399 root   62u  a_inode               0,15        0   1042 [eventfd:109]
+python3 399 root   63u  a_inode               0,15        0   1042 [eventfd:110]
+python3 399 root   64u  a_inode               0,15        0   1042 [eventfd:111]
+python3 399 root   65u  a_inode               0,15        0   1042 [eventfd:112]
+python3 399 root   66u  a_inode               0,15        0   1042 [eventfd:113]
+python3 399 root   67u  a_inode               0,15        0   1042 [eventfd:114]

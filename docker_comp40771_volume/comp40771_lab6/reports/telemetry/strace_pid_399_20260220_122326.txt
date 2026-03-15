@@ -1,0 +1,185 @@
+411   12:23:26.824275 futex(0x7fa6a8027410, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+409   12:23:26.826216 futex(0xb48280, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+408   12:23:26.826260 futex(0xb48280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=21694, tv_nsec=31514933}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+407   12:23:26.826491 read(42,  <unfinished ...>
+406   12:23:26.826537 read(39,  <unfinished ...>
+405   12:23:26.826586 epoll_wait(36,  <unfinished ...>
+404   12:23:26.826664 epoll_wait(34,  <unfinished ...>
+402   12:23:26.826708 futex(0xb48288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+401   12:23:26.826751 epoll_wait(7,  <unfinished ...>
+400   12:23:26.826792 epoll_wait(5,  <unfinished ...>
+409   12:23:26.826843 <... futex resumed>) = 0
+408   12:23:26.826882 <... futex resumed>) = -1 EAGAIN (Resource temporarily unavailable)
+407   12:23:26.826926 <... read resumed>"strace: Process 399 attached with 12 threads\n", 1000) = 45
+403   12:23:26.826978 restart_syscall(<... resuming interrupted read ...> <unfinished ...>
+399   12:23:26.827022 clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, {tv_sec=21699, tv_nsec=2723208},  <unfinished ...>
+409   12:23:26.827080 futex(0xb48288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+408   12:23:26.827121 futex(0xb48288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+407   12:23:26.827167 futex(0xb48284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=21694, tv_nsec=34622863}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+409   12:23:26.827226 <... futex resumed>) = 1
+408   12:23:26.827267 <... futex resumed>) = 0
+402   12:23:26.827313 <... futex resumed>) = 0
+409   12:23:26.827354 epoll_wait(21,  <unfinished ...>
+408   12:23:26.827400 futex(0xb48284, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+402   12:23:26.827441 futex(0xb48288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+408   12:23:26.827575 <... futex resumed>) = 1
+407   12:23:26.827619 <... futex resumed>) = 0
+408   12:23:26.827678 futex(0xb48288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+407   12:23:26.827724 futex(0xb48288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+408   12:23:26.827860 <... futex resumed>) = 1
+407   12:23:26.827902 <... futex resumed>) = 0
+402   12:23:26.827944 <... futex resumed>) = 0
+408   12:23:26.827989 epoll_wait(18,  <unfinished ...>
+402   12:23:26.828053 futex(0xb48288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+407   12:23:26.828208 getpid( <unfinished ...>
+402   12:23:26.828255 <... futex resumed>) = 0
+407   12:23:26.828301 <... getpid resumed>) = 399
+402   12:23:26.828361 futex(0xb48280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=21694, tv_nsec=35630879}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+407   12:23:26.828563 eventfd2(0, EFD_CLOEXEC) = 46
+407   12:23:26.828850 fcntl(46, F_GETFL) = 0x2 (flags O_RDWR)
+407   12:23:26.829197 fcntl(46, F_SETFL, O_RDWR|O_NONBLOCK) = 0
+407   12:23:26.829607 fcntl(46, F_GETFL) = 0x802 (flags O_RDWR|O_NONBLOCK)
+407   12:23:26.830035 fcntl(46, F_SETFL, O_RDWR|O_NONBLOCK) = 0
+407   12:23:26.830340 getpid()          = 399
+407   12:23:26.830621 getpid()          = 399
+407   12:23:26.831054 getpid()          = 399
+407   12:23:26.831319 poll([{fd=46, events=POLLIN}], 1, 0) = 0 (Timeout)
+407   12:23:26.832383 getpid()          = 399
+407   12:23:26.832650 write(31, "\1\0\0\0\0\0\0\0", 8) = 8
+407   12:23:26.832964 futex(0xb48280, FUTEX_WAKE_PRIVATE, 1) = 1
+402   12:23:26.833179 <... futex resumed>) = 0
+407   12:23:26.833246 getpid( <unfinished ...>
+402   12:23:26.833290 futex(0xb48288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+407   12:23:26.833336 <... getpid resumed>) = 399
+402   12:23:26.833382 <... futex resumed>) = 0
+402   12:23:26.833480 epoll_wait(26,  <unfinished ...>
+407   12:23:26.833545 poll([{fd=46, events=POLLIN}], 1, 0 <unfinished ...>
+402   12:23:26.833621 <... epoll_wait resumed>[{events=EPOLLIN, data={u32=31, u64=140350941298719}}], 3, 154) = 1
+407   12:23:26.833686 <... poll resumed>) = 0 (Timeout)
+407   12:23:26.833828 futex(0xb48284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=21694, tv_nsec=41362977}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+402   12:23:26.833881 getpid()          = 399
+402   12:23:26.834167 poll([{fd=31, events=POLLIN}], 1, 0) = 1 ([{fd=31, revents=POLLIN}])
+402   12:23:26.834466 getpid()          = 399
+402   12:23:26.834731 read(31, "\1\0\0\0\0\0\0\0", 8) = 8
+402   12:23:26.835028 getpid()          = 399
+402   12:23:26.835301 poll([{fd=31, events=POLLIN}], 1, 0) = 0 (Timeout)
+402   12:23:26.835619 futex(0xb48284, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+407   12:23:26.835806 <... futex resumed>) = 0
+402   12:23:26.835855 <... futex resumed>) = 1
+407   12:23:26.835917 futex(0xb48288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+402   12:23:26.835964 futex(0xb48288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+407   12:23:26.836010 <... futex resumed>) = -1 EAGAIN (Resource temporarily unavailable)
+402   12:23:26.836059 <... futex resumed>) = 0
+407   12:23:26.836116 futex(0xb48288, FUTEX_WAKE_PRIVATE, 1) = 0
+402   12:23:26.836278 futex(0xb48280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=21694, tv_nsec=43763038}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+407   12:23:26.836437 futex(0xb48280, FUTEX_WAKE_PRIVATE, 1) = 1
+402   12:23:26.836670 <... futex resumed>) = 0
+407   12:23:26.836734 write(44, "strace: Process 399 attached with 12 threads\n", 45 <unfinished ...>
+402   12:23:26.836792 futex(0xb48288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+407   12:23:26.836941 <... write resumed>) = 45
+402   12:23:26.836996 <... futex resumed>) = 0
+407   12:23:26.837074 futex(0xb48284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=21694, tv_nsec=44647500}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+402   12:23:26.837325 getpid()          = 399
+402   12:23:26.837720 poll([{fd=31, events=POLLIN}], 1, 0) = 0 (Timeout)
+402   12:23:26.838096 futex(0xb48284, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+407   12:23:26.838272 <... futex resumed>) = 0
+402   12:23:26.838318 <... futex resumed>) = 1
+407   12:23:26.838377 futex(0xb48288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+402   12:23:26.838422 futex(0xb48288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+407   12:23:26.838468 <... futex resumed>) = -1 EAGAIN (Resource temporarily unavailable)
+402   12:23:26.838516 <... futex resumed>) = 0
+407   12:23:26.838573 futex(0xb48288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+402   12:23:26.838632 epoll_wait(26,  <unfinished ...>
+407   12:23:26.838679 <... futex resumed>) = 0
+407   12:23:26.839266 read(42,  <unfinished ...>
+402   12:23:26.987160 <... epoll_wait resumed>[], 3, 148) = 0
+402   12:23:26.987517 getpid()          = 399
+402   12:23:26.988008 getpid()          = 399
+402   12:23:26.988382 getpid()          = 399
+402   12:23:26.988835 getpid()          = 399
+402   12:23:26.989142 poll([{fd=51, events=POLLIN}], 1, 0) = 0 (Timeout)
+402   12:23:26.989556 getpid()          = 399
+402   12:23:26.989898 write(31, "\1\0\0\0\0\0\0\0", 8) = 8
+402   12:23:26.990378 epoll_wait(26, [{events=EPOLLIN, data={u32=31, u64=140350941298719}}], 3, 5) = 1
+402   12:23:26.991613 getpid()          = 399
+402   12:23:26.991916 poll([{fd=31, events=POLLIN}], 1, 0) = 1 ([{fd=31, revents=POLLIN}])
+402   12:23:26.992236 getpid()          = 399
+402   12:23:26.992519 read(31, "\1\0\0\0\0\0\0\0", 8) = 8
+402   12:23:26.992804 getpid()          = 399
+402   12:23:26.993086 poll([{fd=31, events=POLLIN}], 1, 0) = 0 (Timeout)
+402   12:23:26.993454 getpid()          = 399
+402   12:23:26.993778 getpid()          = 399
+402   12:23:26.994055 poll([{fd=24, events=POLLIN}], 1, 0) = 0 (Timeout)
+402   12:23:26.994394 getpid()          = 399
+402   12:23:26.994671 write(6, "\1\0\0\0\0\0\0\0", 8) = 8
+401   12:23:26.994953 <... epoll_wait resumed>[{events=EPOLLIN, data={u32=173246736, u64=173246736}}], 256, -1) = 1
+402   12:23:26.995124 getpid( <unfinished ...>
+401   12:23:26.995179 getpid( <unfinished ...>
+402   12:23:26.995234 <... getpid resumed>) = 399
+401   12:23:26.995312 <... getpid resumed>) = 399
+402   12:23:26.995393 poll([{fd=31, events=POLLIN}], 1, 0 <unfinished ...>
+401   12:23:26.995488 poll([{fd=6, events=POLLIN}], 1, 0 <unfinished ...>
+402   12:23:26.995583 <... poll resumed>) = 0 (Timeout)
+401   12:23:26.995659 <... poll resumed>) = 1 ([{fd=6, revents=POLLIN}])
+402   12:23:26.995934 epoll_wait(26,  <unfinished ...>
+401   12:23:26.996009 getpid( <unfinished ...>
+402   12:23:26.996089 <... epoll_wait resumed>[], 3, 0) = 0
+401   12:23:26.996170 <... getpid resumed>) = 399
+402   12:23:26.996251 epoll_wait(26,  <unfinished ...>
+401   12:23:26.996336 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+401   12:23:26.996694 epoll_ctl(7, EPOLL_CTL_MOD, 50, {events=EPOLLIN|EPOLLOUT, data={u32=3557138704, u64=140354498437392}}) = 0
+401   12:23:26.997090 sendto(50, "\1\rstream.stdout\1\t<IDS|MSG>\1@3eebe01c0668c9bf0158de5ce74cb76492a6fa1ea4f0d2555f2a09a4c2a1e5e2\1\316{\"msg_id\": \"b2aee141-1793c8401e0b64455aa646aa_399_114\", \"msg_type\": \"stream\", \"username\": \"username\", \"ses"..., 669, 0, NULL, 0) = 669
+401   12:23:26.997994 epoll_ctl(7, EPOLL_CTL_MOD, 54, {events=EPOLLIN|EPOLLOUT, data={u32=3557271056, u64=140354498569744}}) = 0
+401   12:23:26.998385 sendto(54, "\1\rstream.stdout\1\t<IDS|MSG>\1@3eebe01c0668c9bf0158de5ce74cb76492a6fa1ea4f0d2555f2a09a4c2a1e5e2\1\316{\"msg_id\": \"b2aee141-1793c8401e0b64455aa646aa_399_114\", \"msg_type\": \"stream\", \"username\": \"username\", \"ses"..., 669, 0, NULL, 0) = 669
+401   12:23:26.998809 getpid()          = 399
+401   12:23:26.999147 poll([{fd=6, events=POLLIN}], 1, 0) = 0 (Timeout)
+401   12:23:26.999513 epoll_wait(7, [{events=EPOLLOUT, data={u32=3557138704, u64=140354498437392}}, {events=EPOLLOUT, data={u32=3557271056, u64=140354498569744}}], 256, -1) = 2
+401   12:23:26.999855 epoll_ctl(7, EPOLL_CTL_MOD, 50, {events=EPOLLIN, data={u32=3557138704, u64=140354498437392}}) = 0
+401   12:23:27.000214 epoll_ctl(7, EPOLL_CTL_MOD, 54, {events=EPOLLIN, data={u32=3557271056, u64=140354498569744}}) = 0
+401   12:23:27.000554 epoll_wait(7,  <unfinished ...>
+402   12:23:27.037938 <... epoll_wait resumed>[], 3, 41) = 0
+402   12:23:27.038543 getpid()          = 399
+402   12:23:27.039024 getpid()          = 399
+402   12:23:27.039463 getpid()          = 399
+402   12:23:27.040002 getpid()          = 399
+402   12:23:27.040320 poll([{fd=51, events=POLLIN}], 1, 0) = 0 (Timeout)
+402   12:23:27.040709 getpid()          = 399
+402   12:23:27.041021 write(31, "\1\0\0\0\0\0\0\0", 8) = 8
+402   12:23:27.041445 epoll_wait(26, [{events=EPOLLIN, data={u32=31, u64=140350941298719}}], 3, 8741) = 1
+402   12:23:27.041848 getpid()          = 399
+402   12:23:27.042158 poll([{fd=31, events=POLLIN}], 1, 0) = 1 ([{fd=31, revents=POLLIN}])
+402   12:23:27.042456 getpid()          = 399
+402   12:23:27.042723 read(31, "\1\0\0\0\0\0\0\0", 8) = 8
+402   12:23:27.043043 getpid()          = 399
+402   12:23:27.043341 poll([{fd=31, events=POLLIN}], 1, 0) = 0 (Timeout)
+402   12:23:27.043684 getpid()          = 399
+402   12:23:27.043980 getpid()          = 399
+402   12:23:27.044347 poll([{fd=24, events=POLLIN}], 1, 0) = 0 (Timeout)
+402   12:23:27.044978 getpid()          = 399
+402   12:23:27.045311 poll([{fd=24, events=POLLIN}], 1, 0) = 0 (Timeout)
+402   12:23:27.045743 getpid()          = 399
+402   12:23:27.046097 write(6, "\1\0\0\0\0\0\0\0", 8) = 8
+401   12:23:27.046362 <... epoll_wait resumed>[{events=EPOLLIN, data={u32=173246736, u64=173246736}}], 256, -1) = 1
+401   12:23:27.046554 getpid( <unfinished ...>
+402   12:23:27.046624 getpid()          = 399
+401   12:23:27.046815 <... getpid resumed>) = 399
+402   12:23:27.046883 poll([{fd=31, events=POLLIN}], 1, 0 <unfinished ...>
+401   12:23:27.046955 poll([{fd=6, events=POLLIN}], 1, 0 <unfinished ...>
+402   12:23:27.047008 <... poll resumed>) = 0 (Timeout)
+401   12:23:27.047069 <... poll resumed>) = 1 ([{fd=6, revents=POLLIN}])
+402   12:23:27.047222 epoll_wait(26,  <unfinished ...>
+401   12:23:27.047285 getpid()          = 399
+401   12:23:27.047629 read(6, "\1\0\0\0\0\0\0\0", 8) = 8
+401   12:23:27.047952 epoll_ctl(7, EPOLL_CTL_MOD, 50, {events=EPOLLIN|EPOLLOUT, data={u32=3557138704, u64=140354498437392}}) = 0
+401   12:23:27.048311 sendto(50, "\1\rstream.stderr\1\t<IDS|MSG>\1@816e8add2895d6e9751330590006d590754bf3a2561a78e27f985785a30a84e8\1\316{\"msg_id\": \"b2aee141-1793c8401e0b64455aa646aa_399_115\", \"msg_type\": \"stream\", \"username\": \"username\", \"ses"..., 610, 0, NULL, 0) = 610
+401   12:23:27.048859 epoll_ctl(7, EPOLL_CTL_MOD, 54, {events=EPOLLIN|EPOLLOUT, data={u32=3557271056, u64=140354498569744}}) = 0
+401   12:23:27.049163 sendto(54, "\1\rstream.stderr\1\t<IDS|MSG>\1@816e8add2895d6e9751330590006d590754bf3a2561a78e27f985785a30a84e8\1\316{\"msg_id\": \"b2aee141-1793c8401e0b64455aa646aa_399_115\", \"msg_type\": \"stream\", \"username\": \"username\", \"ses"..., 610, 0, NULL, 0) = 610
+401   12:23:27.049599 getpid()          = 399
+401   12:23:27.049898 poll([{fd=6, events=POLLIN}], 1, 0) = 0 (Timeout)
+401   12:23:27.050222 epoll_wait(7, [{events=EPOLLOUT, data={u32=3557138704, u64=140354498437392}}, {events=EPOLLOUT, data={u32=3557271056, u64=140354498569744}}], 256, -1) = 2
+401   12:23:27.050530 epoll_ctl(7, EPOLL_CTL_MOD, 50, {events=EPOLLIN, data={u32=3557138704, u64=140354498437392}}) = 0
+401   12:23:27.050843 epoll_ctl(7, EPOLL_CTL_MOD, 54, {events=EPOLLIN, data={u32=3557271056, u64=140354498569744}}) = 0
+401   12:23:27.051156 epoll_wait(7,  <unfinished ...>
+399   12:23:31.798003 <... clock_nanosleep resumed>NULL) = 0
+399   12:23:31.798294 wait4(423, 0x7ffe640316dc, WNOHANG, NULL) = 0
+399   12:23:31.798629 kill(423, SIGTERM) = 0

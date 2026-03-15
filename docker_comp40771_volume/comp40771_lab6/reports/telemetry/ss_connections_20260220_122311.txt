@@ -1,0 +1,41 @@
+Netid State     Recv-Q Send-Q Local Address:Port   Peer Address:Port Process                             
+tcp   LISTEN    0      100        127.0.0.1:60611       0.0.0.0:*     users:(("python3",pid=399,fd=25))  
+tcp   LISTEN    0      100        127.0.0.1:48843       0.0.0.0:*     users:(("python3",pid=399,fd=11))  
+tcp   LISTEN    0      128       172.17.0.2:8080        0.0.0.0:*     users:(("jupyter-lab",pid=1,fd=6)) 
+tcp   LISTEN    0      100        127.0.0.1:35317       0.0.0.0:*     users:(("python3",pid=399,fd=38))  
+tcp   LISTEN    0      100        127.0.0.1:44007       0.0.0.0:*     users:(("python3",pid=399,fd=13))  
+tcp   LISTEN    0      100        127.0.0.1:52191       0.0.0.0:*     users:(("python3",pid=399,fd=9))   
+tcp   LISTEN    0      100        127.0.0.1:35705       0.0.0.0:*     users:(("python3",pid=399,fd=30))  
+tcp   TIME-WAIT 0      0          127.0.0.1:44007     127.0.0.1:60730                                    
+tcp   ESTAB     0      0          127.0.0.1:52191     127.0.0.1:56636 users:(("python3",pid=399,fd=52))  
+tcp   TIME-WAIT 0      0          127.0.0.1:56628     127.0.0.1:52191                                    
+tcp   ESTAB     0      0         172.17.0.2:8080     172.17.0.1:47416 users:(("jupyter-lab",pid=1,fd=11))
+tcp   TIME-WAIT 0      0          127.0.0.1:48843     127.0.0.1:60692                                    
+tcp   ESTAB     0      0         172.17.0.2:8080     172.17.0.1:58804 users:(("jupyter-lab",pid=1,fd=20))
+tcp   ESTAB     0      0          127.0.0.1:48843     127.0.0.1:37024 users:(("python3",pid=399,fd=55))  
+tcp   TIME-WAIT 0      0         172.17.0.2:60018 104.18.26.120:80                                       
+tcp   TIME-WAIT 0      0         172.17.0.2:8080     172.17.0.1:41488                                    
+tcp   TIME-WAIT 0      0          127.0.0.1:56612     127.0.0.1:52191                                    
+tcp   TIME-WAIT 0      0          127.0.0.1:52204     127.0.0.1:52191                                    
+tcp   TIME-WAIT 0      0          127.0.0.1:60611     127.0.0.1:54232                                    
+tcp   ESTAB     0      0          127.0.0.1:52191     127.0.0.1:56598 users:(("python3",pid=399,fd=17))  
+tcp   TIME-WAIT 0      0          127.0.0.1:44007     127.0.0.1:60700                                    
+tcp   ESTAB     0      0          127.0.0.1:56636     127.0.0.1:52191 users:(("jupyter-lab",pid=1,fd=33))
+tcp   ESTAB     0      0          127.0.0.1:60611     127.0.0.1:33292 users:(("python3",pid=399,fd=54))  
+tcp   ESTAB     0      0         172.17.0.2:8080     172.17.0.1:57304 users:(("jupyter-lab",pid=1,fd=22))
+tcp   ESTAB     0      0          127.0.0.1:44007     127.0.0.1:33492 users:(("python3",pid=399,fd=47))  
+tcp   ESTAB     0      0         172.17.0.2:8080     172.17.0.1:57282 users:(("jupyter-lab",pid=1,fd=9)) 
+tcp   ESTAB     0      0          127.0.0.1:44007     127.0.0.1:33482 users:(("python3",pid=399,fd=45))  
+tcp   ESTAB     0      0         172.17.0.2:8080     172.17.0.1:57294 users:(("jupyter-lab",pid=1,fd=10))
+tcp   ESTAB     0      0          127.0.0.1:56598     127.0.0.1:52191 users:(("python3",pid=399,fd=16))  
+tcp   ESTAB     0      0         172.17.0.2:8080     172.17.0.1:57278 users:(("jupyter-lab",pid=1,fd=7)) 
+tcp   ESTAB     0      0          127.0.0.1:60611     127.0.0.1:33286 users:(("python3",pid=399,fd=50))  
+tcp   ESTAB     0      0         172.17.0.2:8080     172.17.0.1:38102 users:(("jupyter-lab",pid=1,fd=8)) 
+tcp   ESTAB     0      0          127.0.0.1:33292     127.0.0.1:60611 users:(("jupyter-lab",pid=1,fd=32))
+tcp   ESTAB     0      0          127.0.0.1:33492     127.0.0.1:44007 users:(("jupyter-lab",pid=1,fd=27))
+tcp   TIME-WAIT 0      0          127.0.0.1:52191     127.0.0.1:52252                                    
+tcp   ESTAB     0      0          127.0.0.1:37024     127.0.0.1:48843 users:(("jupyter-lab",pid=1,fd=34))
+tcp   ESTAB     0      0          127.0.0.1:33286     127.0.0.1:60611 users:(("jupyter-lab",pid=1,fd=30))
+tcp   TIME-WAIT 0      0          127.0.0.1:33498     127.0.0.1:44007                                    
+tcp   TIME-WAIT 0      0          127.0.0.1:60611     127.0.0.1:54216                                    
+tcp   ESTAB     0      0          127.0.0.1:33482     127.0.0.1:44007 users:(("jupyter-lab",pid=1,fd=26))

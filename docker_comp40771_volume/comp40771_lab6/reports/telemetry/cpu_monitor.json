@@ -1,0 +1,50 @@
+{
+  "start_time": "2026-02-20T12:23:04",
+  "end_time": "2026-02-20T12:23:10",
+  "pid": 399,
+  "peak_cpu_percent": 101.4,
+  "final_memory_mb": 72.37109375,
+  "iterations": 44182399,
+  "samples": [
+    {
+      "ts": "2026-02-20T12:23:04",
+      "pid": 399,
+      "cpu_percent": 101.2,
+      "memory_mb": 72.37109375,
+      "open_files": 2,
+      "num_threads": 13
+    },
+    {
+      "ts": "2026-02-20T12:23:05",
+      "pid": 399,
+      "cpu_percent": 100.4,
+      "memory_mb": 72.37109375,
+      "open_files": 2,
+      "num_threads": 13
+    },
+    {
+      "ts": "2026-02-20T12:23:07",
+      "pid": 399,
+      "cpu_percent": 101.4,
+      "memory_mb": 72.37109375,
+      "open_files": 2,
+      "num_threads": 13
+    },
+    {
+      "ts": "2026-02-20T12:23:08",
+      "pid": 399,
+      "cpu_percent": 100.8,
+      "memory_mb": 72.37109375,
+      "open_files": 2,
+      "num_threads": 13
+    },
+    {
+      "ts": "2026-02-20T12:23:09",
+      "pid": 399,
+      "cpu_percent": 100.3,
+      "memory_mb": 72.37109375,
+      "open_files": 2,
+      "num_threads": 13
+    }
+  ]
+}

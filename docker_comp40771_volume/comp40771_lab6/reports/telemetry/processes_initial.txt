@@ -1,0 +1,6 @@
+USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root         1  0.2  1.6 499812 128172 ?       Ssl  11:18   0:13 /root/.env/bin/
+root        27  0.0  0.0   2800  1792 pts/0    Ss+  11:19   0:00 /usr/bin/sh -l
+root       399  1.1  0.9 838196 74108 ?        Ssl  12:22   0:15 /root/.env/bin/
+root       472  0.0  0.0   2800  1792 pts/1    Ss   12:42   0:00 /usr/bin/sh -l
+root       490  0.0  0.0   8280  4352 pts/1    R+   12:45   0:00 ps aux
