@@ -72,8 +72,8 @@ def collecttelemetryfromsandboxresult(sandboxresult: dict, netbefore: list, neta
         and "127.0.0.1" not in l   # exclude loopback (JupyterLab IPC)
     ]
     return {
-        "exitcode":        sandboxresult.get("exitcode", 0),
-        "timedout":        int(sandboxresult.get("timedout", False)),
+        "exitcode":        sandboxresult.get("exit_code", sandboxresult.get("exitcode", 0)),
+        "timedout":        int(sandboxresult.get("timed_out", sandboxresult.get("timedout", False))),
         "networkattempts": len(new_external),
         "procspawns":      sandboxresult.get("stdout", "").count("Traceback"),
         "peakcpu":         0.0,
