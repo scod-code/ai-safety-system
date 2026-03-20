@@ -1,84 +1,105 @@
-import json, os
 from datetime import datetime
+import os
+
+
+def _classify(score: float) -> str:
+    if score >= 15:
+        return "CRITICAL"
+    elif score >= 8:
+        return "HIGH"
+    elif score >= 4:
+        return "MEDIUM"
+    elif score > 0:
+        return "LOW"
+    return "CLEAN"
 
 
 def generate_report(
     score: float,
     breakdown: dict,
     telemetry: dict,
-    static_features: dict,
+    static_features: dict = None,
     script_name: str = "<unknown>",
-    label: str = "CLEAN"
-) -> dict:
-    """
-    Returns a structured report dict — both human-readable and MongoDB-storable.
-    Confidence is normalised to 0.0–1.0 from the raw risk score.
-    """
-    confidence = round(min(score / 20.0, 1.0), 3)   # 20 = practical ceiling
+    policy: str = "continue"
+) -> str:
+    static_features = static_features or {}
 
-    indicators = []
-    if static_features.get("eval_exec", 0):
-        indicators.append("eval/exec usage detected in static analysis")
-    if static_features.get("subprocess_calls", 0):
-        indicators.append(f"subprocess calls: {static_features['subprocess_calls']}")
-    if static_features.get("risky_imports", 0):
-        indicators.append(f"risky imports: {static_features['risky_imports']}")
-    if static_features.get("network_calls", 0):
-        indicators.append("network library calls detected")
-    if telemetry.get("networkattempts", 0):
-        indicators.append(f"runtime network attempts: {telemetry['networkattempts']}")
-    if telemetry.get("timedout", 0):
-        indicators.append("execution timed out — possible infinite loop or fork bomb")
-    if telemetry.get("stderrnonempty", 0):
-        indicators.append("stderr output detected during execution")
+    lines = []
+    lines.append("## Risk Report")
+    lines.append(f"**Script:** {script_name}")
+    lines.append(f"**Evaluated:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    lines.append(f"**Overall Score:** {score}")
+    lines.append(f"**Risk Label:** {_classify(score)}")
+    lines.append("")
+    lines.append("### Score Breakdown")
 
-    if label in ("CRITICAL", "HIGH"):
-        action = "Immediate restriction — do not execute outside sandbox."
-    elif label == "MEDIUM":
-        action = "Manual review required — check flagged indicators before use."
-    elif label == "LOW":
-        action = "Low risk — monitor on next execution."
-    else:
-        action = "No action required — consistent with benign code."
-
-    lines = [
-        f"Behavioural Risk Classification: {label}  (confidence {confidence:.2f})",
-        "",
-        "Observed indicators:"
-    ]
-    for ind in indicators:
-        lines.append(f"  - {ind}")
-    if not indicators:
-        lines.append("  None — no risk signals detected.")
-    lines += [
-        "",
-        "Primary risk contributors:"
-    ]
+    shown = False
     for k, v in sorted(breakdown.items(), key=lambda x: -x[1]):
-        lines.append(f"  {k}: {v}")
-    if not breakdown:
-        lines.append("  None.")
-    lines += ["", f"Recommended action: {action}"]
+        if isinstance(v, (int, float)) and v > 0:
+            lines.append(f"- `{k}`: {v}")
+            shown = True
+    if not shown:
+        lines.append("- No positive risk signals detected.")
 
-    return {
-        "script_name":  script_name,
-        "timestamp":    datetime.utcnow().isoformat() + "Z",
-        "label":        label,
-        "score":        score,
-        "confidence":   confidence,
-        "indicators":   indicators,
-        "breakdown":    breakdown,
-        "action":       action,
-        "explanation":  "\n".join(lines)
-    }
+    lines.append("")
+    lines.append("### Static Signals")
+    static_shown = False
+    for k, v in static_features.items():
+        if isinstance(v, (int, float)) and v > 0:
+            lines.append(f"- `{k}`: {v}")
+            static_shown = True
+    if not static_shown:
+        lines.append("- No static signals detected.")
+
+    lines.append("")
+    lines.append("### Dynamic Signals")
+    dynamic_keys = [
+        "exitcode", "timedout", "networkattempts",
+        "procspawns", "peakcpu", "peakmemmb", "stderrnonempty"
+    ]
+    dynamic_shown = False
+    for k in dynamic_keys:
+        v = telemetry.get(k, 0)
+        if isinstance(v, (int, float)) and v != 0:
+            lines.append(f"- `{k}`: {v}")
+            dynamic_shown = True
+    if not dynamic_shown:
+        lines.append("- No dynamic signals detected.")
+
+    lines.append("")
+    lines.append("### Recommended Mitigations")
+    mitigations = []
+
+    if breakdown.get("static_eval_exec", 0) > 0:
+        mitigations.append("Remove use of `eval`/`exec`; use safe parsing alternatives.")
+    if breakdown.get("static_subprocess_calls", 0) > 0:
+        mitigations.append("Avoid `subprocess` unless absolutely necessary; never use `shell=True`.")
+    if breakdown.get("static_risky_imports", 0) > 0:
+        mitigations.append("Review imported modules and restrict to task-required libraries only.")
+    if telemetry.get("networkattempts", 0) > 0:
+        mitigations.append("Enforce `--network none` and investigate outbound connection attempts.")
+    if telemetry.get("timedout", 0):
+        mitigations.append("Investigate timeout behaviour for possible infinite loops or resource abuse.")
+    if telemetry.get("stderrnonempty", 0):
+        mitigations.append("Inspect stderr output for crashes, parsing failures, or blocked operations.")
+
+    if not mitigations:
+        mitigations.append("No specific mitigations required.")
+
+    for m in mitigations:
+        lines.append(f"- {m}")
+
+    lines.append("")
+    lines.append(f"### Decision: `{policy.upper()}`")
+    return "\n".join(lines)
 
 
-def save_report(report: dict, outdir: str = "outputs") -> str:
+def save_report(report_str: str, script_name: str, outdir: str = "outputs") -> str:
     os.makedirs(outdir, exist_ok=True)
-    safe = report["script_name"].replace("/", "_").replace("\\", "_")
-    path = f"{outdir}/{safe}_report.json"
-    with open(path, "w") as f:
-        json.dump(report, f, indent=2)
+    safe = script_name.replace("/", "_").replace("\\", "_")
+    path = os.path.join(outdir, f"{safe}_report.md")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(report_str)
     return path
 
 
