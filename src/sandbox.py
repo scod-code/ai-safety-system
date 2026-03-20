@@ -96,3 +96,19 @@ def sandbox_command_preview(cfg: dict, script_name: str = "<script.py>") -> str:
         f"# Interpreter   : {sys.executable}",
     ]
     return "\n".join(lines)
+
+def plant_canaries(workspace_dir: str) -> list:
+    import os
+    canaries = [
+        ("decoy_token.txt", "CANARY_API_KEY=sk-fake-canary-abc123"),
+        (".env",            "DB_PASSWORD=canary_db_password_xyz"),
+    ]
+    for fname, content in canaries:
+        with open(os.path.join(workspace_dir, fname), "w") as f:
+            f.write(content)
+    return [fname for fname, _ in canaries]
+
+
+def check_canary_access(telemetry: dict, canaries: list) -> bool:
+    accessed = telemetry.get("newconnections", []) + [str(telemetry)]
+    return any(c in str(accessed) for c in canaries)
