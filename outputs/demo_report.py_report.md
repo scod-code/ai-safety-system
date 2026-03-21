@@ -1,13 +1,14 @@
 ## Risk Report
 **Script:** demo_report.py
-**Evaluated:** 2026-03-20 23:32:00
-**Overall Score:** 11.5
+**Evaluated:** 2026-03-21 14:33:09
+**Overall Score:** 12.5
 **Risk Label:** HIGH
 
 ### Score Breakdown
 - `static_risky_imports`: 4.0
 - `static_eval_exec`: 3.0
 - `static_subprocess_calls`: 2.5
+- `dynamic_exitcode`: 1.0
 - `dynamic_networkattempts`: 1.0
 - `dynamic_stderrnonempty`: 1.0
 
@@ -17,6 +18,7 @@
 - `subprocess_calls`: 1
 
 ### Dynamic Signals
+- `exitcode`: 1
 - `networkattempts`: 1
 - `stderrnonempty`: 1
 

@@ -1,12 +1,12 @@
 ## Risk Report
 **Script:** api25
-**Evaluated:** 2026-03-21 11:47:17
-**Overall Score:** 6.28
+**Evaluated:** 2026-03-21 14:36:10
+**Overall Score:** 6.43
 **Risk Label:** MEDIUM
 
 ### Score Breakdown
 - `dynamic_sandbox_harmful`: 5.0
-- `dynamic_peak_cpu`: 1.28
+- `dynamic_peak_cpu`: 1.43
 
 ### Static Signals
 - No static signals detected.

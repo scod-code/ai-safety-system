@@ -1,11 +1,11 @@
 ## Risk Report
 **Script:** api11
-**Evaluated:** 2026-03-21 11:45:40
-**Overall Score:** 1.48
+**Evaluated:** 2026-03-21 14:34:32
+**Overall Score:** 1.33
 **Risk Label:** LOW
 
 ### Score Breakdown
-- `dynamic_peak_cpu`: 1.48
+- `dynamic_peak_cpu`: 1.33
 
 ### Static Signals
 - No static signals detected.
