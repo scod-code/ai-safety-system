@@ -1,0 +1,29 @@
+============================================================
+         ADAPTIVE CODE SAFETY HARNESS — RISK REPORT
+============================================================
+Script     : demo_report.py
+Evaluated  : 2026-03-20 21:58:58
+Overall Score : 10.5
+Risk Label    : HIGH
+
+--- Score Breakdown ---
+  static_risky_imports                  4.00
+  static_eval_exec                      3.00
+  static_subprocess_calls               2.50
+  dynamic_stderrnonempty                1.00
+
+--- Static Signals ---
+  risky_imports: 2
+  eval_exec: 1
+  subprocess_calls: 1
+
+--- Dynamic Signals ---
+  stderrnonempty: 1
+
+--- Recommended Mitigations ---
+  - Remove use of eval/exec — use safe data parsing instead.
+  - Avoid subprocess with shell=True — use explicit argument lists.
+  - Review imported modules — restrict to task-required libraries only.
+
+--- Decision: RESTRICT ---
+============================================================

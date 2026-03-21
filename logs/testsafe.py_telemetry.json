@@ -1,0 +1,12 @@
+{
+  "exitcode": 0,
+  "timedout": 0,
+  "networkattempts": 1,
+  "procspawns": 0,
+  "peakcpu": 0.0,
+  "peakmemmb": 0.0,
+  "newconnections": [
+    "after_safe:tcp   CLOSE-WAIT 64     0         172.17.0.2:42322 152.71.155.50:443   users:((\"git-remote-http\",pid=5585,fd=5))"
+  ],
+  "stderrnonempty": 0
+}
