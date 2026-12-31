@@ -8,9 +8,7 @@
 
 ## Demo
 
-<video src="https://raw.githubusercontent.com/scod-code/ai-safety-system/main/comp40771-zero-trust-code-safety-harness_20261231-140104.mp4" controls width="100%">
-  Your browser does not support the video tag.
-</video>
+https://github.com/user-attachments/assets/f712e9b4-a322-4cd4-83ed-b8a1635fa277
 
 ---
 
