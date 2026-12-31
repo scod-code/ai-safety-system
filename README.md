@@ -6,6 +6,14 @@
 
 ---
 
+## Demo
+
+<video src="https://raw.githubusercontent.com/scod-code/ai-safety-system/main/comp40771-zero-trust-code-safety-harness_20261231-140104.mp4" controls width="100%">
+  Your browser does not support the video tag.
+</video>
+
+---
+
 ## 1. Project Overview
 
 This project implements an Adaptive Code Safety Harness that evaluates 
