@@ -20,7 +20,7 @@ def compute_risk(static_features: dict, dynamic_features: dict, weights: dict) -
         contribution = round(w * float(val), 2)
         if contribution > 0:
             breakdown[f"static_{key}"] = contribution
-    for key, val in dynamic_features.items():
+    for key, val in dynamic_features.items(): #same principle, but keys are from telemetry (e.g., network_attempts, proc_spawns, peak_cpu)
         if not isinstance(val, (int, float)):
             continue
         w = weights.get(key, 1.0)

@@ -13,7 +13,8 @@ def _classify(score: float) -> str:
         return "LOW"
     return "CLEAN"
 
-
+# Uses hard-coded conditional logic - if a signal is detected,
+# a specific mitigation is appended
 def generate_report(
     score: float,
     breakdown: dict,

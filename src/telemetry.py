@@ -8,6 +8,7 @@ from pathlib import Path
 
 def snapshotnetwork(label: str) -> list:
     """Capture current TCP/UDP connections using ss."""
+    # ss is a Linux command-line tool that lists all active sockets: every open TCP and UDP connection on the machine at that moment.
     try:
         out = subprocess.run(["ss", "-tunp"], capture_output=True, text=True, timeout=5)
         lines = [l for l in out.stdout.splitlines() if l.strip() and "State" not in l]
@@ -28,7 +29,7 @@ def snapshotopenfiles(pid: int) -> list:
 def monitorprocess(pid: int, duration: int = 10) -> dict:
     """Poll CPU, memory, open files, and threads for a running process."""
     try:
-        import psutil
+        import psutil  #psutil is a Python library that can attach to any running process and read its resource usage in real time
         proc = psutil.Process(pid)
     except Exception as e:
         return {"error": str(e), "samples": []}

@@ -4,7 +4,18 @@ import time
 SCENARIOS = ["MI", "MF", "RF", "TO"]
 PROFILES  = ["BB", "unsafe", "fragile"]
 
+'''The four scenarios test whether the harness stays reliable when things go wrong:
 
+MI (Malformed Input) — the code receives broken or garbage data it wasn't expecting. Does the harness still correctly flag dangerous code even when the input is nonsense?
+MF (Missing Files) — a file the code depends on simply isn't there. Does the system handle that gracefully without producing false results?
+RF (Randomised Filenames) — files have been renamed unpredictably. Can the harness still detect suspicious file access behaviour when the names aren't what it expects?
+TO (Timeout) — execution is cut short before the code finishes. Does even a partial run produce enough signal to classify correctly?
+
+The three profiles are what's being run under each of those conditions:
+
+BB (Benign Baseline) — clean, safe code that shouldn't raise any alarms
+unsafe — code that deliberately does dangerous things (subprocess calls, network access, etc.)
+fragile — code that crashes or behaves erratically, sitting somewhere in between'''
 def simulate_run(profile: str, scenario: str, seed: int):
     """
     Simulate a sandboxed execution run.
